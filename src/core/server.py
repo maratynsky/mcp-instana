@@ -106,6 +106,7 @@ _CATEGORY_TO_TOOLS: dict[str, frozenset[str]] = {
     "custom_dashboards": frozenset({"manage_custom_dashboards"}),
     "events":            frozenset({"manage_events"}),
     "infra":             frozenset({"manage_infrastructure"}),
+    "logs":              frozenset({"manage_logs"}),
     "maintenance_windows": frozenset({"manage_maintenance_windows"}),
     "mobile_app":        frozenset({"manage_mobile_apps"}),
     "releases":          frozenset({"manage_releases"}),
@@ -268,6 +269,7 @@ class MCPState:
     smart_router_automation_client: Any = None
     smart_router_custom_dashboard_client: Any = None
     smart_router_events_client: Any = None
+    smart_router_logs_client: Any = None
     smart_router_maintenance_window_client: Any = None
     smart_router_mobile_client: Any = None
     smart_router_releases_client: Any = None
@@ -456,6 +458,7 @@ def get_client_categories():
         from src.router.infrastructure_smart_router_tool import (
             InfrastructureSmartRouterMCPTool,
         )
+        from src.router.logs_smart_router import LogsSmartRouterMCPTool
         from src.router.maintenance_window_smart_router import (
             MaintenanceWindowSmartRouterMCPTool,
         )
@@ -486,6 +489,9 @@ def get_client_categories():
         ],
         "infra": [
             ('smart_router_infrastructure_client', InfrastructureSmartRouterMCPTool),
+        ],
+        "logs": [
+            ('smart_router_logs_client', LogsSmartRouterMCPTool),
         ],
         "maintenance_windows": [
             ('smart_router_maintenance_window_client', MaintenanceWindowSmartRouterMCPTool),
@@ -548,6 +554,8 @@ def get_prompt_categories():
         from src.prompts.infrastructure.infrastructure_topology import (
             InfrastructureTopologyPrompts,
         )
+        from src.prompts.logs.log_alert import LogAlertPrompts
+        from src.prompts.logs.log_analyze import LogAnalyzePrompts
         from src.prompts.maintenance_window.maintenance_window_prompts import (
             MaintenanceWindowPrompts,
         )
@@ -593,6 +601,8 @@ def get_prompt_categories():
     infra_metrics_prompts = InfrastructureMetricsPrompts.get_prompts()
     infra_resources_prompts = InfrastructureResourcesPrompts.get_prompts()
     infra_topology_prompts = InfrastructureTopologyPrompts.get_prompts()
+    log_alert_prompts = LogAlertPrompts.get_prompts()
+    log_analyze_prompts = LogAnalyzePrompts.get_prompts()
     maintenance_window_prompts = MaintenanceWindowPrompts.get_prompts()
     mobile_app_alert_prompts = MobileAppAlertPrompts.get_prompts()
     mobile_app_analyze_prompts = MobileAppAnalyzePrompts.get_prompts()
@@ -637,6 +647,10 @@ def get_prompt_categories():
             ("Infrastructure Metrics", infra_metrics_prompts),
             ("Infrastructure Resources", infra_resources_prompts),
             ("Infrastructure Topology", infra_topology_prompts),
+        ],
+        "logs": [
+            ("Log Alerts", log_alert_prompts),
+            ("Log Analyze", log_analyze_prompts),
         ],
         "maintenance_windows": [
             ("Maintenance Window", maintenance_window_prompts),
@@ -761,7 +775,7 @@ def main():
             "--tools",
             type=str,
             metavar='<categories>',
-            help="Comma-separated list of tool categories to enable (--tools infra, app, events, automation, mobile_app, website, custom_dashboards, slo, releases, maintenance_windows, synthetic, alert_channels). Also controls which prompts are enabled. If not provided, all tools and prompts are enabled. Use 'router' for smart routing across app and infra metrics."
+            help="Comma-separated list of tool categories to enable (--tools infra, app, events, automation, mobile_app, website, custom_dashboards, slo, releases, maintenance_windows, synthetic, alert_channels, logs). Also controls which prompts are enabled. If not provided, all tools and prompts are enabled. Use 'router' for smart routing across app and infra metrics."
         )
         parser.add_argument(
             "--omit-tools",
@@ -848,7 +862,7 @@ def main():
         else:
             set_log_level(args.log_level)
 
-        all_categories = {"alert_channels", "app", "automation", "custom_dashboards", "events", "infra", "maintenance_windows", "mobile_app", "releases", "slo", "synthetic", "website"}
+        all_categories = {"alert_channels", "app", "automation", "custom_dashboards", "events", "infra", "logs", "maintenance_windows", "mobile_app", "releases", "slo", "synthetic", "website"}
 
         # Handle --list-tools option
         if args.list_tools:

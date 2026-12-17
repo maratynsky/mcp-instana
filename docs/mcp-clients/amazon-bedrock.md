@@ -79,6 +79,7 @@ Quick steps:
 | `manage_alert_channels` | Discover and manage notification channels (Slack, Email, Webhooks, PagerDuty, etc.) |
 | `manage_releases` | Track deployments, release markers, and post-release performance impact |
 | `manage_maintenance_windows` | View and manage scheduled maintenance windows |
+| `manage_logs` | Search log records, read log volume, and manage Log Smart Alert configurations |
 | `manage_automation` | Browse action catalogs and action execution history |
 | `manage_custom_dashboards` | Create and query custom dashboard configurations |
 

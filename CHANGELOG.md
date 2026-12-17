@@ -1,5 +1,6 @@
 # Changelog
 ### Unreleased
+- **New Feature:** Added `manage_logs` (category `logs`), a smart router for Log Smart Alert configurations (find_active, find, find_versions, create, update, delete, enable, disable, restore) and log analytics (`get_logs`, `get_log_volume_usage`).
 
 ### 1.0.5
 - **IMPORTANT:** Minimum Python version is now 3.11. Upgraded FastMCP to >=4.2.0 and added `tzdata` for IANA timezone support. Dependencies updated for vulnerability fixes.

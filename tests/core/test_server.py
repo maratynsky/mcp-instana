@@ -200,6 +200,7 @@ class TestMCPServer(unittest.TestCase):
             "custom_dashboards",
             "events",
             "infra",
+            "logs",
             "maintenance_windows",
             "mobile_app",
             "releases",
@@ -221,6 +222,7 @@ class TestMCPServer(unittest.TestCase):
             "custom_dashboards",
             "events",
             "infra",
+            "logs",
             "maintenance_windows",
             "mobile_app",
             "releases",
@@ -1778,6 +1780,7 @@ class TestInstanaToolsFilterMiddleware(unittest.TestCase):
         expected = {
             "alert_channels", "app", "infra", "automation", "website", "mobile_app",
             "events", "custom_dashboards", "slo", "synthetic", "releases", "maintenance_windows",
+            "logs",
         }
         self.assertEqual(set(_CATEGORY_TO_TOOLS.keys()), expected)
 

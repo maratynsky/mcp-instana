@@ -22,7 +22,7 @@ By default, the MCP server exposes all available tools. Use the options below to
 
 ## Available Categories
 
-`app`, `infra`, `events`, `website`, `mobile_app`, `slo`, `synthetic`, `releases`, `maintenance_windows`, `automation`, `custom_dashboards`, `alert_channels`
+`app`, `infra`, `events`, `website`, `mobile_app`, `slo`, `synthetic`, `releases`, `maintenance_windows`, `automation`, `custom_dashboards`, `alert_channels`, `logs`
 
 Run `--list-tools` to print every category together with the tools it contains.
 

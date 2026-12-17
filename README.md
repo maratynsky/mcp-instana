@@ -579,6 +579,7 @@ Note: If the requested server is down or unreachable, MCP behaves as expected an
 | `manage_mobile_apps`                                          | Mobile App Monitoring          | Unified smart router for mobile app monitoring: analyze beacons, performance metrics, session replay, configuration, and alert management |
 | `manage_synthetics`                                           | Synthetic Monitoring           | Unified smart router for synthetic monitoring: catalog, metrics, settings (read-only), and test playback results |
 `manage_alert_channels`                                       | Alert Channels                 | Unified smart router for alert channels: inspect and list outbound notification integrations (Webhooks, Slack, Teams, Email, PagerDuty, etc.) with automatic secret masking |
+| `manage_logs`                                                 | Logs                           | Unified smart router for log analytics (search logs, log volume usage) and Log Smart Alert configurations: list, find, create, update, delete, enable, disable, restore and list versions |
 
 **For detailed tool documentation, capabilities, and technical reference, see [Tools & Examples](docs/TOOLS_AND_EXAMPLES.md)**
 
@@ -586,7 +587,7 @@ Note: If the requested server is down or unreachable, MCP behaves as expected an
 
 By default, the MCP server exposes all available tools. To reduce the number of tools presented to your MCP client, lower resource usage, and limit API exposure, you can select which tool categories are loaded or visible.
 
-**Available categories:** `app`, `infra`, `events`, `website`, `mobile_app`, `slo`, `synthetic`, `releases`, `maintenance_windows`, `automation`, `custom_dashboards`, `alert_channels`
+**Available categories:** `app`, `infra`, `events`, `website`, `mobile_app`, `slo`, `synthetic`, `releases`, `maintenance_windows`, `automation`, `custom_dashboards`, `alert_channels`, `logs`
 
 | Method | Applies to | How it works |
 |---|---|---|

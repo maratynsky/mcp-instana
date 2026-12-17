@@ -133,6 +133,16 @@ These tools can create, update, or delete Instana configuration. The tables show
 
 `catalog`, `metrics`, `test_playback` (results, summaries, and detail data), and the read operations of `alert` (`find_active`, `find`, `find_versions`) need no additional permissions. The tool does not create or modify synthetic tests or locations.
 
+#### manage_logs
+
+| Category | Permission | Required | Operations |
+| :--- | :--- | :---: | :--- |
+| **Logs** | `CanConfigureGlobalLogSmartAlerts` | `Yes` (write operations) | `alert`: `create`, `update`, `delete`, `enable`, `disable`, `restore` |
+| **Logs** | Log volume (`canViewLogVolume`) | `Yes` | `analyze`: `get_log_volume_usage` |
+| **Global functions** | Configuration of alert channels (`canConfigureIntegrations`) | `Yes` (when `create`/`update` set alert channels) | `alert`: `create`, `update` |
+
+A 403 from an `alert` operation is returned with a `hint` naming `CanConfigureGlobalLogSmartAlerts`. A 403 from `get_log_volume_usage` names `canViewLogVolume` in the API error text, which is returned unchanged. No additional permission was needed for the alert read operations (`find_active`, `find`, `find_versions`) or `get_logs` in testing; a 403 on them is returned with the API error text only.
+
 #### manage_maintenance_windows
 
 | Category | Permission | Required | Operations |

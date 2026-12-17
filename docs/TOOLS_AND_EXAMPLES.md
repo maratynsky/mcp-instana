@@ -101,6 +101,9 @@
     - [Example Prompts](#example-prompts-11)
       - [Listing Alert Channels](#listing-alert-channels)
       - [Inspecting Channel Details](#inspecting-channel-details)
+- [13. Logs](#13-logs)
+  - [Capabilities](#capabilities-12)
+  - [Example Prompts](#example-prompts-12)
 - [Advanced Usage Tips](#advanced-usage-tips)
   - [Time Range Specifications](#time-range-specifications)
   - [Error Handling and Troubleshooting](#error-handling-and-troubleshooting)
@@ -244,6 +247,7 @@ When starting the MCP server with the `--tools` option (e.g. `python -m src.core
 | 10 | Synthetic Monitoring | `synthetic` | `manage_synthetics` |
 | 11 | Maintenance Windows | `maintenance_windows` | `manage_maintenance_windows` |
 | 12 | Alert Channels | `alert_channels` | `manage_alert_channels` |
+| 13 | Logs | `logs` | `manage_logs` |
 
 ---
 
@@ -1571,6 +1575,51 @@ Get full details for alert channel ID "chan-123"
 
 ```
 Show the configuration for the "Production Alerts Webhook" channel
+```
+
+---
+
+## 13. Logs
+
+**Tool Name:** `manage_logs`
+
+### Capabilities
+
+Search logs and read the log volume (`resource_type="analyze"`), and manage Log Smart Alert configurations (`resource_type="alert"`). Alert writes need the `CanConfigureGlobalLogSmartAlerts` API token permission (see [PERMISSIONS.md](PERMISSIONS.md)).
+
+**Key Features:**
+- **Log search**: `get_logs` returns log records for a time window (default: the last hour, newest first), with a tag filter, up to 10 `requested_tags` and paging through `offset` (`next_offset` is returned when more logs exist).
+- **Log volume**: `get_log_volume_usage` returns the ingested log volume in bytes for `from_time` / `to_time` (default: the last 24 hours), optionally grouped by a tag such as `kubernetes_namespace_name` or `host_name`.
+- **Log count alerts**: The only rule for logs is `alertType: logCount` with `metricName: logCount` and `aggregation: SUM`. `groupBy` is a list of at most one object, for example `[{"tagName": "log.level", "key": null}]`.
+- **Alert channel check**: Channel IDs are checked against existing channels before `create` and `update`.
+- **`enabled: false` on create**: the server ignores it, so the tool disables the alert right after creating it. If that fails, the created alert is returned with a `warning`; use `disable` instead of retrying `create`.
+- **Server errors unchanged**: API validation errors are returned verbatim. An HTTP 403 on an alert operation adds a `hint` naming the required permission.
+
+| Resource type | Operations |
+|---|---|
+| `analyze` | `get_logs`, `get_log_volume_usage` |
+| `alert` | `find_active`, `find`, `find_versions`, `create`, `update`, `delete`, `enable`, `disable`, `restore` |
+
+### Example Prompts
+
+```
+Show the latest ERROR logs from the last 15 minutes
+```
+
+```
+How much log volume did we ingest in the last 7 days, grouped by Kubernetes namespace?
+```
+
+```
+List my log smart alerts
+```
+
+```
+Create a log alert that fires when more than 100 ERROR log lines are seen in 10 minutes and notifies the "Ops Slack" channel
+```
+
+```
+Disable log alert "alert-123"
 ```
 
 ---
